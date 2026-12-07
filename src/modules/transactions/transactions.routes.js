@@ -1,0 +1,18 @@
+const express = require('express');
+const controller = require('./transactions.controller');
+const { authenticate, requireRole } = require('../../middleware/authenticate');
+const { scopeToBusiness } = require('../../middleware/scopeToBusiness');
+
+const router = express.Router();
+
+router.use(authenticate, scopeToBusiness);
+
+// Money records: same audience as the financial reports.
+const financeRoles = requireRole('BUSINESS_OWNER', 'BUSINESS_MANAGER');
+
+router.get('/', financeRoles, controller.list);
+router.get('/summary', financeRoles, controller.summary);
+// CSV export of the transaction log.
+router.get('/export', financeRoles, controller.exportCsv);
+
+module.exports = router;
