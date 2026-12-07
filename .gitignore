@@ -4,5 +4,3 @@ node_modules
 logs/
 .DS_Store
 **/.DS_Store
-todcleaning-firebase-adminsdk*.json
-.env
