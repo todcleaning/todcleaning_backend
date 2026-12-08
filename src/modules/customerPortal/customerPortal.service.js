@@ -133,7 +133,7 @@ async function requestAccess(businessId, { phone, email } = {}) {
   });
 
   const code = generateNumericCode();
-  if (process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV !== 'production' && process.env.LOG_DEV_OTP !== 'false') {
     const who = viaEmail ? email : phone;
     logger.info(`[DEV] Portal OTP for ${who}: ${code}`);
     console.log(`[DEV] Portal OTP for ${who}: ${code}`);
